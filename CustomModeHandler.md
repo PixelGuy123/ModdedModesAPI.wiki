@@ -12,4 +12,4 @@ To create your `ModeObject`, you must, and always, add a listener (once) in the 
  }
 ```
 
-Once you register the handler, you're free to add as many screens, buttons and stuff you want!
+Once you register the handler, you're free to add as many screens, buttons and stuff you want! The next section will explain how you _actually_ create `ModeObject` instances and how you manipulate them.
