@@ -5,8 +5,10 @@ This ends with the introduction of the `ModeObject`. This class is an abstractio
 
 In this section, I'll introduce all the use-cases of the `ModeObject`, such as creating Mode Objects for the selection screens of the game and to make new screens. With no more to say, let's see how you use it!
 
-## `ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen)`
+# Creating a `ModeObject`
 If you want to add your own mode to the game, you need to create a `ModeObject` instance first to manipulate a screen. In order to do so, the class provides a few useful static constructors (that is, static methods that returns an instance of this class) to build up your buttons in a screen.
+
+## `ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen)`
 Let's start by using the `ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen)`. This method will always return an instance of `ModeObject` to manipulate the main selection screen of the game. Here's an usage example:
 ```
 CustomModesHandler.OnMainMenuInitialize += () =>
