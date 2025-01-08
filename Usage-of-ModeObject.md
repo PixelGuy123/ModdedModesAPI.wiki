@@ -33,3 +33,5 @@ CustomModesHandler.OnMainMenuInitialize += () =>
  
 ```
 
+## `ModeObject.CreateBlankScreenInstance(string, bool, params Vector2[])`
+
