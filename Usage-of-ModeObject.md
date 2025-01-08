@@ -62,6 +62,7 @@ This field contains a reference to the `TextMeshProUGUI` object inside the scree
 
 # Methods of `ModeObject`
 ## `ModeObject.SetThePageButtonsAxis(Vector2)`
-**WARNING: Only use this method on screens that support pages, otherwise it'll throw an exception.**
+### WARNING: Only use this method on screens that support pages or are allowed to change the buttons' positions, otherwise it'll throw an exception.
+
 Although it might look simple, it has a small change that makes it a bit more confusing. You see, when using this method, it'll change the X and Y axis from the page buttons, it works normally for the Y axis. But, for the X axis, it works a bit differently, instead of setting to the exact offset in the X axis, it'll add instead. Here's a visual example of how that look like:
-(image)
+![8OuMUc3Qf4](https://github.com/user-attachments/assets/7d347b12-52dc-46d9-a22a-8e9f75d082d9)
