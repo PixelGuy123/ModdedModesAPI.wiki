@@ -19,20 +19,6 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 ```
 The `SelectionScreen` enum provides three types of selection screens that can be manipulated: `MainScreen`, `ChallengeScreen` and `EndlessScreen`.
 
-## `ModeObject.CreateModeObjectOverExistingScreen(Transform)`
-If the enum doesn't satisfy you and your need is to override a different screen of the Main Menu, you can always use this method. 
-**Since, for the most of the time, the players will access either the main selection screen or the challenge mode screen, this method is not really recommended unless you know what you're doing.** 
-Upon using this method, it'll **always** add a page system, so be careful on what screen you override, to avoid breaking the api or the game. Here's an usage example:
-```
-CustomModesHandler.OnMainMenuInitialize += () =>
-{
-	var myModeObject = ModeObject.CreateModeObjectOverExistingScreen(
-        Resources.FindObjectsOfTypeAll<Transform>().First(x => x.name == "targettedScreenName") // Searches all the Transform objects, looking for one that has the expected name
-        );
-};
- 
-```
-
 ## `ModeObject.CreateBlankScreenInstance(string, bool, params Vector2[])`
 If you're aiming to make a new screen into the Main Menu, you might consider using this method then. Once called, it'll create a fresh new blank white screen, with _basically nothing_. To add new elements to this screen - that is buttons - you'll have to use the `ModeObject.StandardButtonBuilder`, but we'll get there.
 For now, all you need to know is how to use this method, here's an example for it:
@@ -56,6 +42,9 @@ This field is a reference to the `RectTransform` of the screen this `ModeObject`
 
 ## `ModeObject.ToolTipControl`
 This field contains a reference to the `TooltipController` of the screen. This component is disabled by default, and can only be enabled when using `ModeObject.StandardButtonBuilder.AddTooltipAnimation()` to a button (the usage will be explained later on).
+
+## `ModeObject.Background`
+This field contains a reference to the `Sprite` used by the Background of the screen. By default, you cannot change any background from the screens that comes from the `SelectionScreen` enum. You can only change the BG of your custom screens.
 
 ## `ModeObject.DescriptionText`
 This field contains a reference to the `TextMeshProUGUI` object inside the screen. **WARNING: Do not use this getter on a pre-existing screen from the Main Menu, this is to avoid changing its properties when they don't need to be changed.**
