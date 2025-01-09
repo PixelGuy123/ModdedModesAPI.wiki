@@ -99,11 +99,61 @@ Example:
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
 	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
-	modeObj.StandardButtonBuilder.CreateTextLabel(Vector3.zero, "I am a label!");
+	modeObj.StandardButtonBuilder.CreateTextLabel(Vector2.zero, "I am a label!");
+};
+```
+
+## `ButtonBuilder.CreateImage(Sprite, Vector2, Vector2)`
+This method creates a `Image` instance in the screen.
+- The first parameter is the visual that the image will have;
+- The second parameter is the position the image will stay on;
+- The third parameter is the size of the image (you can try a size of 100x100 to test it).
+
+Example:
+```
+CustomModesHandler.OnMainMenuInitialize += () =>
+{
+	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
+	modeObj.StandardButtonBuilder.CreateImage(mySprite, Vector2.zero, Vector2.one * 100);
 };
 ```
 
 # Button Extensions
-Alongside the `ButtonBuilder` functions, there's also the `ButtonExtensions` class, which provides useful extension methods to extend the properties of your buttons (such as giving them icons or text) or a highlight animation.
+Alongside the `ButtonBuilder` functions, there's also the `ButtonExtensions` class, which provides useful **extension methods** to extend the properties of your buttons (such as giving them icons or text) or a highlight animation.
+
+## `ButtonExtensions.AddVisual(StandardMenuButton, Sprite)`
+This method will create a image/visual to your button, making it clickable.
+- The first parameter is the instance of the button itself;
+- The second parameter is the sprite that the button will have.
+
+Example:
+```
+CustomModesHandler.OnMainMenuInitialize += () =>
+{
+	var modeObject = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); // Gets the ModeObject
+
+	modeObject.StandardButtonBuilder.CreateBlankButton("A test button") // Creates a blank button
+		.AddVisual(mySprite); // For being an extension method, you can use this syntax too.
+};
+```
+
+## `ButtonExtensions.AddTextVisual(StandardMenuButton, string, bool, out TextMeshProUGUI)`
+This method will create a `TextMeshProUGUI` component to your button, making it clickable.
+- The first parameter is the instance of the button itself;
+- The second parameter is subtitle key for the text;
+- The third parameter is to tell whether the subtitle key is encrypted (by the game's standard encryption) or not;
+- The fourth parameter is the text component outputted
+
+Example:
+```
+CustomModesHandler.OnMainMenuInitialize += () =>
+{
+	var modeObject = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); // Gets the ModeObject
+
+	modeObject.StandardButtonBuilder.CreateBlankButton("A test button") // Creates a blank button
+				.AddTextVisual("myKey", false, out var _text); // Adds a text visual to it
+};
+```
 
 ...
+
