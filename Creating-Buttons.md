@@ -16,9 +16,14 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 As you can see, the static constructor (`ModeObject.CreateBlankScreenInstance()`) has 3 Vector2 positions set. When I create a new button (seen by the `templateObject.StandardButtonBuilder.CreateBlankButton()`), that button will automatically go to the first position given in the constructor, that is: `new Vector2(0f, 65f)`. And this pattern repeats when I create a second or third button. What happens if I make a fourth?
 If the blank screen supports pages, it'll automatically create a new page and insert the button in the first position (that is, `new Vector2(0f, 65f)`). If the screen doesn't support, it'll throw an exception.
 
+If you want a basic reference over the axis that the buttons use when positioning, here's a simple image:
+![demo](https://github.com/user-attachments/assets/c101015e-dbe0-4b88-b358-67c16833f7a5) 
+
+_The center is (0,0)_
+
 ## `ButtonBuilder.CreateBlankButton(string)`
 This method creates a button that does absolutely nothing. It only has one parameter:
-- this parameter is the name of the button (the object's name).
+- The first parameter is the name of the button (the object's name).
 
 ## `ButtonBuilder.CreateTransitionButton(ModeObject, float, UiTransition)`
 This method creates a button that has the function of changing screens. In order to do create it, you'll have to fulfill a few parameters:
@@ -65,6 +70,20 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 {
 	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
 	modeObj.StandardButtonBuilder.CreateSeedInput(out SeedInput mySeedInput); // Adds a Seed Input
+};
+```
+
+## `ButtonBuilder.CreateTextLabel(Vector2, string, bool)`
+This method creates a `TextMeshProUGUI` instance. Basically those labels from some of the Main Menu's screens.
+- The first parameter tells the position on which this label will be on;
+- The second parameter tells the subtitle key that the label will use;
+- The third parameter tells whether the key is encrypted (by the game's encryption standards) or not.
+Example:
+```
+CustomModesHandler.OnMainMenuInitialize += () =>
+{
+	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
+	modeObj.StandardButtonBuilder.CreateTextLabel(Vector3.zero, "I am a label!");
 };
 ```
 
