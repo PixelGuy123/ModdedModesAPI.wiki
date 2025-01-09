@@ -65,7 +65,7 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 ```
 
 ## `ButtonBuilder.CreateSeedInput(out SeedInput)`
-### Warning: this method cannot be used in screens that whether already has a `SeedInput` or are prohibited of having one (Challenges mode screen)
+### Warning: this method cannot be used in screens that whether already has a `SeedInput` or are prohibited of having one.
 This method creates a `SeedInput` object to the screen. Example:
 ```
 CustomModesHandler.OnMainMenuInitialize += () =>
