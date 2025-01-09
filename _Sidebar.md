@@ -1,4 +1,5 @@
-# [Introduction of the plugin](https://github.com/PixelGuy123/ModdedModesAPI/wiki)
+# [Home](https://github.com/PixelGuy123/ModdedModesAPI/wiki)
+- [Introduction to the plugin](https://github.com/PixelGuy123/ModdedModesAPI/wiki#introduction-to-the-plugin)
 # [CustomModeHandler](https://github.com/PixelGuy123/ModdedModesAPI/wiki/CustomModeHandler)
 - [Introduction and usage](https://github.com/PixelGuy123/ModdedModesAPI/wiki/CustomModeHandler#introduction)
 # [Usage of ModeObjects](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Usage-of-ModeObject)
@@ -6,5 +7,7 @@
 - [Creating a ModeObject](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Usage-of-ModeObject#creating-a-modeobject)
 - [The properties of a ModeObject](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Usage-of-ModeObject#the-properties-of-the-modeobject)
 - [Methods of ModeObject](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Usage-of-ModeObject#methods-of-modeobject)
-# 
+# [Creating Buttons](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons)
+- [Introduction](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#introduction)
+- [The ButtonExtensions helper class](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#button-extensions)
 
