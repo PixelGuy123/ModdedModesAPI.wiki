@@ -1,7 +1,9 @@
 # Introduction
 With all set knowledge in the `ModeObject` class. It's time to actually implement buttons into the Main Menu! This is what this section will be about! With the usage of `ModeObject.StandardButtonBuilder`, I'll show all the possibilities that comes with the `ButtonBuilder` class!
 
-## How the buttons position themselves?
+# How the buttons position themselves?
+In pre-made screens, the button will always follow the position that the other existent buttons have. The only important thing to note is that **the sizeDelta's Y axis of the button will always correspond to the existent one** - because this avoids issues with alignment, and makes sure that every button follows the same pattern.
+
 This explanation is for, specifically, the blank screens, about how the buttons are positioned. I'll show a quick block of code as example:
 ```
 CustomModesHandler.OnMainMenuInitialize += () =>
@@ -20,7 +22,7 @@ If you want a basic reference over the axis that the buttons use when positionin
 ![demo](https://github.com/user-attachments/assets/c101015e-dbe0-4b88-b358-67c16833f7a5) 
 
 _The center is (0,0)_
-
+# Creating the buttons
 ## `ButtonBuilder.CreateBlankButton(string)`
 This method creates a button that does absolutely nothing. It only has one parameter:
 - The first parameter is the name of the button (the object's name).
