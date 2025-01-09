@@ -17,7 +17,7 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 };
  
 ```
-The `SelectionScreen` enum provides two types of selection screens that can be manipulated: `MainScreen` and `ChallengeScreen`.
+The `SelectionScreen` enum provides three types of selection screens that can be manipulated: `MainScreen`, `ChallengeScreen` and `EndlessScreen`.
 
 ## `ModeObject.CreateModeObjectOverExistingScreen(Transform)`
 If the enum doesn't satisfy you and your need is to override a different screen of the Main Menu, you can always use this method. 
