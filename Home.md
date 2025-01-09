@@ -7,4 +7,7 @@ Since this api works on UI stuff, making your screen can be difficult sometimes 
 
 The GUID of this plugin is: `pixelguy.pixelmodding.baldiplus.moddedmodesapi`.
 
+## The game's standard encryption
+Both BB+ and BBCR uses a library to encrypt and decrypt some _secret_ subtitles in the game. It uses the [UnityCipher](https://github.com/TakuKobayashi/UnityCipher#encryption) library with the decryption password `baldi`.
+
 ## Note: this wiki is still a WIP, but being actively developed!
