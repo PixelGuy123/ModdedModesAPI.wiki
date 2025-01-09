@@ -27,11 +27,23 @@ _The center is (0,0)_
 This method creates a button that does absolutely nothing. It only has one parameter:
 - The first parameter is the name of the button (the object's name).
 
+Example:
+```
+CustomModesHandler.OnMainMenuInitialize += () =>
+{
+	var modeObj = ModeObject.ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); // Gets the main mode selection screen
+
+	modeObj.StandardButtonBuilder.CreateBlankButton("ExampleButton") // Creates a blank button
+	.AddTextVisual("ExampleButton", out _);
+};
+```
+
 ## `ButtonBuilder.CreateTransitionButton(ModeObject, float, UiTransition)`
 This method creates a button that has the function of changing screens. In order to do create it, you'll have to fulfill a few parameters:
 - The first parameter is the `ModeObject` on which the button will redirect the player to;
 - The second parameter is the speed of the transition (by default, it's `0.167f` or approximately 1/6 of a second each frame);
 - The third parameter is the type of transition the button will use when switching (by default, it's `UiTransition.Dither`).
+
 Example:
 ```
 CustomModesHandler.OnMainMenuInitialize += () =>
@@ -39,7 +51,7 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 	var templateObject = ModeObject.CreateBlankScreenInstance("myScreen", false, new(0f, 65f), new(-75f, 0f), new(75f, 0f)); // Creates a template blank screen
 	
 	
-	var modeObj = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); // Gets the main mode selection screen
+	var modeObj = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen);
 	modeObj.StandardButtonBuilder.CreateTransitionButton(templateObject) // Adds a transition button to that selection screen which redirects the player to the template screen
 	.AddTextVisual("myTransitionButton", out _);
 };
@@ -52,6 +64,7 @@ This method creates a button that has the function of starting a level.
 - The third parameter is how many lives the player starts with (nope, it's not 3 lives, it's 2 by default. The game reads 0 lives as 1 life);
 - The fourth parameter is the mode that the game starts on (`Mode.Main` by default);
 - The fifth parameter is the elevator screen that the game uses when loading the level (by default, it's the one generally used by the game).
+
 Example:
 ```
 CustomModesHandler.OnMainMenuInitialize += () =>
@@ -80,6 +93,7 @@ This method creates a `TextMeshProUGUI` instance. Basically those labels from so
 - The first parameter tells the position on which this label will be on;
 - The second parameter tells the subtitle key that the label will use;
 - The third parameter tells whether the key is encrypted (by the game's encryption standards) or not.
+
 Example:
 ```
 CustomModesHandler.OnMainMenuInitialize += () =>
