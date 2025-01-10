@@ -79,7 +79,10 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 
 ## `ButtonBuilder.CreateSeedInput(out SeedInput)`
 ### Warning: this method cannot be used in screens that whether already has a `SeedInput` or are prohibited of having one.
-This method creates a `SeedInput` object to the screen. Example:
+This method creates a `SeedInput` object to the screen. 
+- The first parameter is the outputted Seed Input.
+
+Example:
 ```
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
@@ -92,7 +95,7 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 This method creates a `TextMeshProUGUI` instance. Basically those labels from some of the Main Menu's screens.
 - The first parameter tells the position on which this label will be on;
 - The second parameter tells the subtitle key that the label will use;
-- The third parameter tells whether the key is encrypted (by the game's encryption standards) or not.
+- The third parameter tells whether the key is encrypted (by the [game's encryption standards](https://github.com/PixelGuy123/ModdedModesAPI/wiki#the-games-standard-encryption)) or not.
 
 Example:
 ```
@@ -141,7 +144,7 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 This method will create a `TextMeshProUGUI` component to your button, making it clickable.
 - The first parameter is the instance of the button itself;
 - The second parameter is subtitle key for the text;
-- The third parameter is to tell whether the subtitle key is encrypted (by the game's standard encryption) or not;
+- The third parameter is to tell whether the subtitle key is encrypted (by the [game's standard encryption](https://github.com/PixelGuy123/ModdedModesAPI/wiki#the-games-standard-encryption)) or not;
 - The fourth parameter is the text component outputted
 
 Example:
@@ -155,5 +158,22 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 };
 ```
 
-...
+## `ButtonExtensions.AddHighlightAnimation(StandardMenuButton, Sprite, Sprite)`
+This method will add a highlight animation to your button (like those buttons to switch page).
+- The first parameter is the instance of the button itself;
+- The second parameter is the sprite for when the cursor is hovering the button;
+- The third parameter is the sprite for when the cursor isn't hovering the button;
+
+Example:
+```
+CustomModesHandler.OnMainMenuInitialize += () =>
+{
+	var modeObject = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); // Gets the ModeObject
+
+	modeObject.StandardButtonBuilder.CreateBlankButton("A test button") // Creates a blank button
+				.AddVisual(mySprite) // Adds a visual, so it's actually visible
+                                .AddHighlightAnimation(mySprite, myDisabledSprite);
+};
+```
+
 
