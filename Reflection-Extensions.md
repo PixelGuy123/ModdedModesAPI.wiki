@@ -1,6 +1,8 @@
 # Introduction to `ReflectionExtensions` helper class
 Although this api is not fully focused on _creating_ a new game mode by itself. It includes this class that contains a few extension methods to assist in the process of making a game mode.
 
+
+# Using `ReflectionExtensions`
 ## `ReflectionExtensions.GetACopyFromFields<T, C>(T, C) T : MonoBehaviour C : MonoBehaviour`
 This method, in basic terms, copies the data from one instance to another. But with a few rules: the type `T` must, and always need to, inherit the type `C` or be of type `C` - failing this rule throws an exception.
 
