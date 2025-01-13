@@ -149,7 +149,7 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 {
 	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
         var button = modeObj.StandardButtonBuilder.CreateBlankButton("TestButton").AddTextVisual("ExampleButton", out _);
-        modeObj.StandardButtonBuilder.AddDescriptionText(button, "myDescription");
+        modeObj.StandardButtonBuilder.AddTooltipAnimation(button, "myDescription");
 };
 ```
 
