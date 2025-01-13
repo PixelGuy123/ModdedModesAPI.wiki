@@ -13,3 +13,5 @@ To create your `ModeObject`, you must, and always, add a listener (once) in the 
 ```
 
 Once you register the handler, you're free to add as many screens, buttons and stuff you want! The next section will explain how you _actually_ create `ModeObject` instances and how you manipulate them.
+
+**Note that this event is called every time the Main Menu loads. If you have any custom assets for your screen, you must load your assets once - to avoid filling up the memory usage.
