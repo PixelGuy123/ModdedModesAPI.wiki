@@ -121,6 +121,38 @@ CustomModesHandler.OnMainMenuInitialize += () =>
 };
 ```
 
+## `ButtonBuilder.AddDescriptionText(StandardMenuButton, string)`
+**If you use this method in a custom screen, it'll automatically create a text that imitates the ones from the main mode selection screen and add itself as a reference to `ModeObject.DescriptionText`.**
+This method adds a function to the button to display its own description.
+- The first parameter is the instance of the button;
+- The second parameter is the description (subtitle key) required.
+
+Example:
+```
+CustomModesHandler.OnMainMenuInitialize += () =>
+{
+	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
+        var button = modeObj.StandardButtonBuilder.CreateBlankButton("TestButton").AddTextVisual("ExampleButton", out _);
+        modeObj.StandardButtonBuilder.AddDescriptionText(button, "myDescription");
+};
+```
+
+## `ButtonBuilder.AddTooltipAnimation(StandardMenuButton, string)`
+**Using this method for the first time in any screen will enable the `ModeObject.ToolTipControl` component.**
+This method adds a function to the button to display a tool tip when the cursor hovers it.
+- The first parameter is the instance of the button;
+- The second parameter is the tool tip description (subtitle key) required.
+
+Example:
+```
+CustomModesHandler.OnMainMenuInitialize += () =>
+{
+	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
+        var button = modeObj.StandardButtonBuilder.CreateBlankButton("TestButton").AddTextVisual("ExampleButton", out _);
+        modeObj.StandardButtonBuilder.AddDescriptionText(button, "myDescription");
+};
+```
+
 # Button Extensions
 Alongside the `ButtonBuilder` functions, there's also the `ButtonExtensions` class, which provides useful **extension methods** to extend the properties of your buttons (such as giving them icons or text) or a highlight animation.
 
