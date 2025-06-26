@@ -1,6 +1,3 @@
-<br>
-<hr>
-
 # Support & Resources
 
 Thank you for utilizing the ModdedModesAPI! I hope this full documentation has been useful enough for your _modding_ needs!
@@ -21,5 +18,5 @@ Contributions are always welcome! If you're interested in helping improve the Mo
 ## Licensing
 This ModdedModesAPI and its documentation are released under the [MIT License](https://opensource.org/licenses/MIT).
 
----
+
 **[^^ Back to Top](#)**
