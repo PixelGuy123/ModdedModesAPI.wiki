@@ -1,18 +1,22 @@
 # [Home](https://github.com/PixelGuy123/ModdedModesAPI/wiki)
-- [Introduction to the plugin](https://github.com/PixelGuy123/ModdedModesAPI/wiki#introduction-to-the-plugin)
+- [Introduction to the Plugin](https://github.com/PixelGuy123/ModdedModesAPI/wiki#introduction-to-the-plugin)
+- [The Game's Standard Encryption](https://github.com/PixelGuy123/ModdedModesAPI/wiki#the-games-standard-encryption)
+
 # [CustomModeHandler](https://github.com/PixelGuy123/ModdedModesAPI/wiki/CustomModeHandler)
-- [Introduction and usage](https://github.com/PixelGuy123/ModdedModesAPI/wiki/CustomModeHandler#introduction)
-# [Usage of ModeObjects](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Usage-of-ModeObject)
+- [Introduction and Usage](https://github.com/PixelGuy123/ModdedModesAPI/wiki/CustomModeHandler#introduction-and-usage)
+
+# [Usage of ModeObjects](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Usage-of-ModeObjects)
 - [Introduction to ModeObjects](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Usage-of-ModeObject#introduction-to-modeobject)
 - [Creating a ModeObject](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Usage-of-ModeObject#creating-a-modeobject)
-- [The properties of a ModeObject](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Usage-of-ModeObject#the-properties-of-the-modeobject)
+- [Properties of ModeObject](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Usage-of-ModeObject#the-properties-of-the-modeobject)
 - [Methods of ModeObject](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Usage-of-ModeObject#methods-of-modeobject)
+
 # [Creating Buttons](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons)
 - [Introduction](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#introduction)
-- [How do the buttons position themselves?](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#how-the-buttons-position-themselves)
-- [Creating the buttons](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#creating-the-buttons)
-- [The ButtonExtensions helper class](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#button-extensions)
-# [ReflectionExtensions helper class](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Reflection-Extensions)
+- [Button Positioning in Blank Screens](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#button-positioning-in-blank-screens)
+- [ButtonBuilder Methods](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#buttonbuilder-methods)
+- [ButtonExtensions Helper Class](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#buttonextensions-helper-class)
+
+# [ReflectionExtensions Helper Class](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Reflection-Extensions#reflectionextensions-helper-class)
 - [Introduction](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Reflection-Extensions#introduction-to-reflectionextensions-helper-class)
-- [Usage](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Reflection-Extensions#using-reflectionextensions)
-<br>
+- [Using ReflectionExtensions](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Reflection-Extensions#using-reflectionextensions)
