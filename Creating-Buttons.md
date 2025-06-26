@@ -1,211 +1,327 @@
-# Introduction
-With all set knowledge in the `ModeObject` class. It's time to actually implement buttons into the Main Menu! This is what this section will be about! With the usage of `ModeObject.StandardButtonBuilder`, I'll show all the possibilities that comes with the `ButtonBuilder` class!
+# Creating Buttons
 
-# How do the buttons position themselves?
-In pre-made screens, the button will always follow the position that the other existent buttons have. The only important thing to note is that **the sizeDelta's Y axis of the button will always correspond to the existent one** - because this avoids issues with alignment, and makes sure that every button follows the same pattern.
+## Introduction
 
-This explanation is for, specifically, the blank screens, about how the buttons are positioned. I'll show a quick block of code as example:
-```
+With a solid understanding of the `ModeObject` class and its capabilities, it's time to learn how to implement interactive buttons into the Main Menu! This section will guide you through the process, focusing on the extensive possibilities offered by the `ModeObject.StandardButtonBuilder` and the `ButtonExtensions` helper class.
+
+## Button Positioning in Blank Screens
+
+When adding buttons to pre-existing game screens (like the `MainScreen`), buttons will automatically attempt to follow the positioning and sizing patterns of other existing buttons to maintain a consistent UI. A crucial detail for these screens is that the `sizeDelta`'s Y-axis of your custom button will always correspond to the existing buttons' Y-axis to ensure proper alignment and a uniform look.
+
+However, for blank screens you create using `ModeObject.CreateBlankScreenInstance()`, the positioning works differently. You define specific "slots" where buttons will be placed. Let's illustrate with a code example:
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var templateObject = ModeObject.CreateBlankScreenInstance("myScreen", false,
-            new Vector2(0f, 65f), new Vector2(-75f, 0f), new Vector2(75f, 0f));
+    // Creates a new blank screen instance.
+    // The three Vector2 values (0f, 65f), (-75f, 0f), (75f, 0f) define the positions for buttons on this screen.
+    var templateObject = ModeObject.CreateBlankScreenInstance("MyCustomScreen", false,
+        new Vector2(0f, 65f),   // Position for the 1st button
+        new Vector2(-75f, 0f),  // Position for the 2nd button
+        new Vector2(75f, 0f)    // Position for the 3rd button
+    );
 
-	templateObject.StandardButtonBuilder.CreateBlankButton("ExampleButton")
-	.AddTextVisual("ExampleButton", out _); // This creates a visual to the button. It'll be explained later on.
+    // This button will automatically be placed at the first defined position: new Vector2(0f, 65f)
+    templateObject.StandardButtonBuilder.CreateBlankButton("ExampleButton1")
+        .AddTextVisual("Example Button One", out _); 
+
+    // This button will be placed at the second defined position: new Vector2(-75f, 0f)
+    templateObject.StandardButtonBuilder.CreateBlankButton("ExampleButton2")
+        .AddTextVisual("Example Button Two", out _); 
+
+    // This button will be placed at the third defined position: new Vector2(75f, 0f)
+    templateObject.StandardButtonBuilder.CreateBlankButton("ExampleButton3")
+        .AddTextVisual("Example Button Three", out _); 
 };
 ```
-As you can see, the static constructor (`ModeObject.CreateBlankScreenInstance()`) has 3 Vector2 positions set. When I create a new button (seen by the `templateObject.StandardButtonBuilder.CreateBlankButton()`), that button will automatically go to the first position given in the constructor, that is: `new Vector2(0f, 65f)`. And this pattern repeats when I create a second or third button. What happens if I make a fourth?
-If the blank screen supports pages, it'll automatically create a new page and insert the button in the first position (that is, `new Vector2(0f, 65f)`). If the screen doesn't support, it'll throw an exception.
 
-If you want a basic reference over the axis that the buttons use when positioning, here's a simple image:
-![demo](https://github.com/user-attachments/assets/c101015e-dbe0-4b88-b358-67c16833f7a5) 
+As you can see, the `ModeObject.CreateBlankScreenInstance()` static constructor takes `params Vector2[] availablePositions`. When you then create a new button using `templateObject.StandardButtonBuilder.CreateBlankButton()`, that button will automatically be placed at the next available position defined in the constructor's `availablePositions` array.
 
-_The center is (0,0)_
-# Creating the buttons
-## `ButtonBuilder.CreateBlankButton(string)`
-This method creates a button that does absolutely nothing. It only has one parameter:
-- The first parameter is the name of the button (the object's name).
+What happens if you try to create a fourth button when only three positions are defined?
+*   If the blank screen was created with `hasPageSystem: true`, it will automatically create a new page and insert the button into the first position of that new page (i.e., `new Vector2(0f, 65f)` in the example above).
+*   If the screen was created with `hasPageSystem: false`, attempting to add a fourth button will result in a `System.ArgumentOutOfRangeException`, as there's no space or page system to accommodate it.
+
+If you need a basic visual reference for the coordinate system used by the buttons for positioning, here's a simple image:
+
+![demo](https://github.com/user-attachments/assets/c101015e-dbe0-4b88-b358-67c16833f7a5)
+
+_The center of the screen is (0,0). Positive X is right, negative X is left. Positive Y is up, negative Y is down._
+
+---
+
+## ButtonBuilder Methods
+
+The `ButtonBuilder` class, accessible via `ModeObject.StandardButtonBuilder`, provides a comprehensive set of methods to create various types of buttons with pre-defined functionalities or custom behaviors.
+
+### `ButtonBuilder.CreateBlankButton(string name)`
+
+This method creates a `StandardMenuButton` that, by default, performs no specific action upon interaction. It is ideal for buttons where you intend to add entirely custom press logic or simply use it as a visual placeholder.
+
+*   **`name`** (`string`): The name of the `GameObject` that will represent this button in the Unity hierarchy.
 
 Example:
-```
+
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var modeObj = ModeObject.ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); // Gets the main mode selection screen
+    // Gets the main mode selection screen's ModeObject
+    var modeObj = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); 
 
-	modeObj.StandardButtonBuilder.CreateBlankButton("ExampleButton") // Creates a blank button
-	.AddTextVisual("ExampleButton", out _);
+    // Creates a blank button named "ExampleButton"
+    modeObj.StandardButtonBuilder.CreateBlankButton("ExampleButton")
+        // Adds a text visual to the button. This makes it clickable and visible.
+        .AddTextVisual("Example Button", out _); 
 };
 ```
 
-## `ButtonBuilder.CreateTransitionButton(ModeObject, float, UiTransition)`
-This method creates a button that has the function of changing screens. In order to do create it, you'll have to fulfill a few parameters:
-- The first parameter is the `ModeObject` on which the button will redirect the player to;
-- The second parameter is the speed of the transition (by default, it's `0.167f` or approximately 1/6 of a second each frame);
-- The third parameter is the type of transition the button will use when switching (by default, it's `UiTransition.Dither`).
+### `ButtonBuilder.CreateTransitionButton(ModeObject screenToGo, float transitionTime = 0.0167f, UiTransition transitionType = UiTransition.Dither)`
+
+This method creates a button whose primary function is to transition the player to a different `ModeObject` screen.
+
+*   **`screenToGo`** (`ModeObject`): The `ModeObject` instance representing the target screen the button will redirect the player to.
+*   **`transitionTime`** (`float`, default `0.0167f`): The duration of the screen transition in seconds. The default value is approximately 1/60th of a second (one frame at 60 FPS), which is the standard transition speed used by the game.
+*   **`transitionType`** (`UiTransition`, default `UiTransition.Dither`): The visual effect used during the screen transition.
+
+**Important:** When a `CreateTransitionButton` links to a new screen (`screenToGo`), the API automatically creates a "Back" button on `screenToGo` that links back to the original screen (`modeObject`). This prevents the need for manual back button creation and ensures navigation consistency. If `screenToGo` is already linked to another transition button, an `InvalidOperationException` will be thrown to prevent conflicting navigation paths.
 
 Example:
-```
+
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var templateObject = ModeObject.CreateBlankScreenInstance("myScreen", false, new(0f, 65f), new(-75f, 0f), new(75f, 0f)); // Creates a template blank screen
-	
-	
-	var modeObj = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen);
-	modeObj.StandardButtonBuilder.CreateTransitionButton(templateObject) // Adds a transition button to that selection screen which redirects the player to the template screen
-	.AddTextVisual("myTransitionButton", out _);
+    // Creates a template blank screen with defined button positions.
+    var templateObject = ModeObject.CreateBlankScreenInstance("MyCustomScreen", false, new Vector2(0f, 65f), new Vector2(-75f, 0f), new Vector2(75f, 0f)); 
+    
+    // Gets the main mode selection screen's ModeObject.
+    var modeObj = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen);
+
+    // Adds a transition button to the main selection screen.
+    // This button will redirect the player to 'MyCustomScreen'.
+    modeObj.StandardButtonBuilder.CreateTransitionButton(templateObject) 
+        .AddTextVisual("Go To My Custom Screen", out _);
 };
 ```
 
-## `ButtonBuilder.CreateModeButton(SceneObject, bool, int, Mode, ElevatorScreen)`
-This method creates a button that has the function of starting a level.
-- The first parameter is the `SceneObject` that the game will load;
-- The second parameter is to tell the game whether this level should be saved or not (like Hide-and-seek);
-- The third parameter is how many lives the player starts with (nope, it's not 3 lives, it's 2 by default. The game reads 0 lives as 1 life);
-- The fourth parameter is the mode that the game starts on (`Mode.Main` by default);
-- The fifth parameter is the elevator screen that the game uses when loading the level (by default, it's the one generally used by the game).
+### `ButtonBuilder.CreateModeButton(SceneObject sceneToStart, bool createsASave = false, int lives = 2, Mode mode = Mode.Main, ElevatorScreen elevatorScreen = null)`
+
+This method creates a button designed to start a game level. It encapsulates the logic required to load a specific `SceneObject` and configure initial game parameters.
+
+*   **`sceneToStart`** (`SceneObject`): The `SceneObject` instance representing the game level that will be loaded when the button is pressed.
+*   **`createsASave`** (`bool`, default `false`): If `true`, the game will create a save file for this level instance (e.g., for modes like Hide-and-Seek).
+*   **`lives`** (`int`, default `2`): The number of lives the player starts with in the elevator. Note that the game counts lives starting from 0, so `2` means three lives (0, 1, 2).
+*   **`mode`** (`Mode`, default `Mode.Main`): The game mode that the level will run under (e.g., `Mode.Main`, `Mode.Challenge`, `Mode.Endless`).
+*   **`elevatorScreen`** (`ElevatorScreen`, default `null`): The `ElevatorScreen` prefab to use when loading the level. If `null`, the game will use its default elevator screen prefab.
 
 Example:
-```
+
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var sceneObject = Resources.FindObjectsOfTypeAll<SceneObject>()[0]; // Gets the first SceneObject it can find in Resources
+    // Retrieves the first available SceneObject from Unity's Resources. 
+    // In a real scenario, you'd likely target a specific SceneObject for your custom level.
+    var sceneObject = Resources.FindObjectsOfTypeAll<SceneObject>()[0]; 
 
-	var modeObj = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen);
-	modeObj.StandardButtonBuilder.CreateModeButton(sceneObject, true) // Creates a button that redirects the player to a level from the sceneObject
-	.AddTextVisual("myPlayButton", out _);
+    // Gets the main mode selection screen's ModeObject.
+    var modeObj = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen);
+
+    // Creates a button that redirects the player to the level defined by 'sceneObject'.
+    // It will save game progress and start with the default 3 lives (lives=2).
+    modeObj.StandardButtonBuilder.CreateModeButton(sceneObject, true) 
+        .AddTextVisual("Start My Level", out _);
 };
 ```
 
-## `ButtonBuilder.CreateSeedInput(out SeedInput)`
-### Warning: this method cannot be used in screens that whether already has a `SeedInput` or are prohibited of having one.
-This method creates a `SeedInput` object to the screen. 
-- The first parameter is the outputted Seed Input.
+### `ButtonBuilder.CreateSeedInput(out SeedInput input)`
+
+This method creates a `SeedInput` object on the screen, allowing players to enter a custom seed for level generation.
+
+*   **`input`** (`out SeedInput`): An `out` parameter that will receive a reference to the newly created `SeedInput` instance, allowing you to manipulate it if needed.
+
+**Warning:**
+*   This method cannot be used in screens that already have a `SeedInput` component attached.
+*   It is prohibited to add a `SeedInput` directly to the Challenge screen (due to internal game logic). If your challenge requires a seed, you should create a transition button to a *separate* blank screen where you can then add a `SeedInput` component. Attempting to add a `SeedInput` to a prohibited screen or one already containing one will throw a `System.InvalidOperationException`.
 
 Example:
-```
+
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
-	modeObj.StandardButtonBuilder.CreateSeedInput(out SeedInput mySeedInput); // Adds a Seed Input
+    // Creates a blank screen specifically for a seed input.
+    var modeObj = ModeObject.CreateBlankScreenInstance("SeedInputScreen", false, Vector2.zero); 
+    
+    // Adds a SeedInput component to this blank screen.
+    // The 'mySeedInput' variable will now hold a reference to the created SeedInput instance.
+    modeObj.StandardButtonBuilder.CreateSeedInput(out SeedInput mySeedInput); 
 };
 ```
 
-## `ButtonBuilder.CreateTextLabel(Vector2, string, bool)`
-This method creates a `TextMeshProUGUI` instance. Basically those labels from some of the Main Menu's screens.
-- The first parameter tells the position on which this label will be on;
-- The second parameter tells the subtitle key that the label will use;
-- The third parameter tells whether the key is encrypted (by the [game's encryption standards](https://github.com/PixelGuy123/ModdedModesAPI/wiki#the-games-standard-encryption)) or not.
+### `ButtonBuilder.CreateTextLabel(Vector2 position, string textKey, bool encrypted = false)`
+
+This method creates a `TextMeshProUGUI` instance, primarily used for displaying static text labels on a screen, similar to the informative labels found in some of the Main Menu's screens.
+
+*   **`position`** (`Vector2`): The local position where the label will be placed on the screen.
+*   **`textKey`** (`string`): The subtitle key that the label will use to fetch its localized text.
+*   **`encrypted`** (`bool`, default `false`): If `true`, the `textKey` will be treated as an encrypted subtitle key and decrypted using the game's standard encryption method (`baldi` as the password) before display. Refer to the "The Game's Standard Encryption" section in `Home.md` for more details.
 
 Example:
-```
+
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
-	modeObj.StandardButtonBuilder.CreateTextLabel(Vector2.zero, "I am a label!");
+    // Creates a blank screen.
+    var modeObj = ModeObject.CreateBlankScreenInstance("CoolScreen", false, Vector2.zero); 
+    
+    // Adds a text label to the screen at position (0,0) with the text "I am a label!".
+    modeObj.StandardButtonBuilder.CreateTextLabel(Vector2.zero, "I am a label!");
 };
 ```
 
-## `ButtonBuilder.CreateImage(Sprite, Vector2, Vector2)`
-This method creates a `Image` instance in the screen.
-- The first parameter is the visual that the image will have;
-- The second parameter is the position the image will stay on;
-- The third parameter is the size of the image (you can try a size of 100x100 to test it).
+### `ButtonBuilder.CreateImage(Sprite visual, Vector2 position, Vector2 sizeDelta)`
+
+This method creates an `Image` instance directly on the screen, useful for adding custom visuals like logos, decorative elements, or complex backgrounds (though the `ModeObject.Background` property is more suitable for full-screen backgrounds).
+
+*   **`visual`** (`Sprite`): The `Sprite` that the image component will display.
+*   **`position`** (`Vector2`): The local position on the screen where the image will be located.
+*   **`sizeDelta`** (`Vector2`): The `RectTransform.sizeDelta` of the image, defining its width and height. A common test size is `new Vector2(100f, 100f)` (`Vector2.one * 100f`).
 
 Example:
-```
+
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
-	modeObj.StandardButtonBuilder.CreateImage(mySprite, Vector2.zero, Vector2.one * 100);
+    // Assume 'mySprite' is a loaded UnityEngine.Sprite instance.
+    // For example: var mySprite = ResourceStorage.yourCustomSprite; 
+
+    var modeObj = ModeObject.CreateBlankScreenInstance("CoolScreen", false, Vector2.zero); 
+    
+    // Creates an image at (0,0) with a size of 100x100 pixels, displaying 'mySprite'.
+    modeObj.StandardButtonBuilder.CreateImage(mySprite, Vector2.zero, Vector2.one * 100);
 };
 ```
 
-## `ButtonBuilder.AddDescriptionText(StandardMenuButton, string)`
-**If you use this method in a custom screen, it'll automatically create a text that imitates the ones from the main mode selection screen and add itself as a reference to `ModeObject.DescriptionText`.**
-This method adds a function to the button to display its own description.
-- The first parameter is the instance of the button;
-- The second parameter is the description (subtitle key) required.
+### `ButtonBuilder.AddDescriptionText(StandardMenuButton but, string descriptionKey)`
+
+This method adds functionality to a button so that when the cursor hovers over it, a descriptive text appears at the bottom of the screen.
+
+*   **`but`** (`StandardMenuButton`): The `StandardMenuButton` instance to which the description functionality will be added.
+*   **`descriptionKey`** (`string`): The subtitle key that holds the descriptive text to be displayed.
+
+**Important:** If you use this method for the first time on a custom screen (one created with `ModeObject.CreateBlankScreenInstance()`), it will automatically create a `TextMeshProUGUI` component that mimics the style of description texts found on the main mode selection screen. This newly created text object will then be set as the `ModeObject.DescriptionText` reference for that screen, allowing you to modify its properties directly if needed. This auto-creation does not happen for pre-existing game screens.
 
 Example:
-```
+
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
-        var button = modeObj.StandardButtonBuilder.CreateBlankButton("TestButton").AddTextVisual("ExampleButton", out _);
-        modeObj.StandardButtonBuilder.AddDescriptionText(button, "myDescription");
+    var modeObj = ModeObject.CreateBlankScreenInstance("CoolScreen", false, Vector2.zero); 
+    
+    // Create a blank button and add a text visual.
+    var button = modeObj.StandardButtonBuilder.CreateBlankButton("TestButton").AddTextVisual("Example Button", out _);
+    
+    // Add a description text to this button. When hovered, "myDescription" (subtitle key) will appear.
+    modeObj.StandardButtonBuilder.AddDescriptionText(button, "myDescription");
 };
 ```
 
-## `ButtonBuilder.AddTooltipAnimation(StandardMenuButton, string)`
-**Using this method for the first time in any screen will enable the `ModeObject.ToolTipControl` component.**
-This method adds a function to the button to display a tool tip when the cursor hovers it.
-- The first parameter is the instance of the button;
-- The second parameter is the tool tip description (subtitle key) required.
+### `ButtonBuilder.AddTooltipAnimation(StandardMenuButton but, string toolTipKey)`
+
+This method adds a tooltip functionality to a button, displaying a small text box when the cursor hovers over it.
+
+*   **`but`** (`StandardMenuButton`): The `StandardMenuButton` instance to which the tooltip functionality will be added.
+*   **`toolTipKey`** (`string`): The subtitle key that holds the tooltip text to be displayed.
+
+**Important:** Using this method for the first time on any `ModeObject` (whether a custom screen or an existing one) will enable the screen's `ModeObject.ToolTipControl` component. This component is responsible for managing the display and hiding of tooltips.
 
 Example:
-```
+
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var modeObj = ModeObject.CreateBlankScreenInstance("coolScreen", false, Vector2.zero); // Creates a blank screen
-        var button = modeObj.StandardButtonBuilder.CreateBlankButton("TestButton").AddTextVisual("ExampleButton", out _);
-        modeObj.StandardButtonBuilder.AddTooltipAnimation(button, "myDescription");
+    var modeObj = ModeObject.CreateBlankScreenInstance("CoolScreen", false, Vector2.zero); 
+    
+    // Create a blank button and add a text visual.
+    var button = modeObj.StandardButtonBuilder.CreateBlankButton("TestButton").AddTextVisual("Example Button", out _);
+    
+    // Add a tooltip animation to this button. When hovered, "myTooltip" (subtitle key) will appear.
+    modeObj.StandardButtonBuilder.AddTooltipAnimation(button, "myTooltip");
 };
 ```
 
-# Button Extensions
-Alongside the `ButtonBuilder` functions, there's also the `ButtonExtensions` class, which provides useful **extension methods** to extend the properties of your buttons (such as giving them icons or text) or a highlight animation.
+---
 
-## `ButtonExtensions.AddVisual(StandardMenuButton, Sprite)`
-This method will create a image/visual to your button, making it clickable.
-- The first parameter is the instance of the button itself;
-- The second parameter is the sprite that the button will have.
+## ButtonExtensions Helper Class
+
+Beyond the `ButtonBuilder` functions, the `ButtonExtensions` static class provides convenient **extension methods** that can be chained directly onto your `StandardMenuButton` instances. These methods help extend the visual and interactive properties of your buttons, such as adding icons, text, or highlight animations.
+
+### `ButtonExtensions.AddVisual(this StandardMenuButton but, Sprite visual)`
+
+This extension method creates an `Image` component on your button and assigns a `Sprite` to it, making the button visually represented and clickable. This is commonly used for button icons.
+
+*   **`but`** (`StandardMenuButton`): The instance of the button itself (used as `this` in extension methods).
+*   **`visual`** (`Sprite`): The `Sprite` that the button will display as its visual representation.
 
 Example:
-```
+
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var modeObject = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); // Gets the ModeObject
+    // Assume 'mySprite' is a loaded UnityEngine.Sprite instance.
+    var mySprite = Resources.Load<Sprite>("MyCustomIcon"); 
 
-	modeObject.StandardButtonBuilder.CreateBlankButton("A test button") // Creates a blank button
-		.AddVisual(mySprite); // For being an extension method, you can use this syntax too.
+    var modeObject = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); 
+
+    // Creates a blank button and adds 'mySprite' as its visual.
+    modeObject.StandardButtonBuilder.CreateBlankButton("A Test Button") 
+        .AddVisual(mySprite); // Chained call to the extension method
 };
 ```
 
-## `ButtonExtensions.AddTextVisual(StandardMenuButton, string, bool, out TextMeshProUGUI)`
-This method will create a `TextMeshProUGUI` component to your button, making it clickable.
-- The first parameter is the instance of the button itself;
-- The second parameter is subtitle key for the text;
-- The third parameter is to tell whether the subtitle key is encrypted (by the [game's standard encryption](https://github.com/PixelGuy123/ModdedModesAPI/wiki#the-games-standard-encryption)) or not;
-- The fourth parameter is the text component outputted
+### `ButtonExtensions.AddTextVisual(this StandardMenuButton but, string textKey, bool encrypted, out TextMeshProUGUI textMesh)`
+
+This extension method adds a `TextMeshProUGUI` component to your button, allowing it to display text. It configures the text with standard properties used by other menu buttons in the game, ensuring consistency.
+
+*   **`but`** (`StandardMenuButton`): The instance of the button itself.
+*   **`textKey`** (`string`): The subtitle key for the text that the button will display. This key is used by the game's `TextLocalizer` to fetch the correct localized string.
+*   **`encrypted`** (`bool`): If `true`, the `textKey` is treated as an encrypted subtitle key and decrypted using the game's standard encryption.
+*   **`textMesh`** (`out TextMeshProUGUI`): An `out` parameter that will receive a reference to the newly created `TextMeshProUGUI` component, allowing you to further customize its properties if needed.
 
 Example:
-```
+
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var modeObject = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); // Gets the ModeObject
+    var modeObject = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); 
 
-	modeObject.StandardButtonBuilder.CreateBlankButton("A test button") // Creates a blank button
-				.AddTextVisual("myKey", false, out var _text); // Adds a text visual to it
+    // Creates a blank button and adds a text visual using the subtitle key "myKey".
+    // The 'out var _text' captures the TextMeshProUGUI component if you needed it later.
+    modeObject.StandardButtonBuilder.CreateBlankButton("A Test Button") 
+        .AddTextVisual("myKey", false, out var _text); 
 };
 ```
 
-## `ButtonExtensions.AddHighlightAnimation(StandardMenuButton, Sprite, Sprite)`
-This method will add a highlight animation to your button (like those buttons to switch page).
-- The first parameter is the instance of the button itself;
-- The second parameter is the sprite for when the cursor is hovering the button;
-- The third parameter is the sprite for when the cursor isn't hovering the button;
+### `ButtonExtensions.AddHighlightAnimation(this StandardMenuButton but, Sprite highlightOn, Sprite highlightOff)`
+
+This extension method adds a visual highlight animation to your button, typically by swapping sprites when the cursor hovers over it. This is similar to the page navigation buttons in the game.
+
+*   **`but`** (`StandardMenuButton`): The instance of the button itself.
+*   **`highlightOn`** (`Sprite`): The `Sprite` to display when the cursor is hovering over the button.
+*   **`highlightOff`** (`Sprite`): The `Sprite` to display when the cursor is *not* hovering over the button.
 
 Example:
-```
+
+```csharp
 CustomModesHandler.OnMainMenuInitialize += () =>
 {
-	var modeObject = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); // Gets the ModeObject
+    // Assume 'mySprite' and 'myDisabledSprite' are loaded UnityEngine.Sprite instances.
+    var mySprite = Resources.Load<Sprite>("ButtonActive");
+    var myDisabledSprite = Resources.Load<Sprite>("ButtonInactive");
 
-	modeObject.StandardButtonBuilder.CreateBlankButton("A test button") // Creates a blank button
-				.AddVisual(mySprite) // Adds a visual, so it's actually visible
-                                .AddHighlightAnimation(mySprite, myDisabledSprite);
+    var modeObject = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen); 
+
+    // Creates a blank button, adds a base visual, and then adds a highlight animation.
+    modeObject.StandardButtonBuilder.CreateBlankButton("A Test Button") 
+        .AddVisual(mySprite) // Adds a visual so the button is actually visible
+        .AddHighlightAnimation(mySprite, myDisabledSprite); // Adds the highlight animation effect
 };
 ```
 
-
+---
