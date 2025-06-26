@@ -184,3 +184,50 @@ myCustomScreen.StandardButtonBuilder.AddDescriptionText(button, "MyCustomDescrip
 myCustomScreen.DescriptionText.color = Color.blue;
 myCustomScreen.DescriptionText.fontSize = 28;
 ```
+
+## Methods of `ModeObject`
+
+### `ModeObject.SetThePageButtonsAxis(Vector2 offset)`
+
+This method allows you to adjust the position of the "next page" and "previous page" buttons on screens that support a page system.
+
+**WARNING:** This method can only be used on `ModeObject` instances that:
+1.  Were created with `hasPageSystem: true` (for custom screens).
+2.  Or are pre-existing game screens that inherently support pages (`SelectionScreen.MainScreen`, `ChallengesScreen`, `EndlessScreen`).
+
+Attempting to call this method on a `ModeObject` that does not support pages or is not allowed to change button positions will throw a `System.InvalidOperationException`.
+
+The `offset` parameter defines how much the page buttons will move from their default positions. It's important to understand how this offset is applied:
+
+*   **Y-axis:** The `y` component of `offset` will directly set the new Y-coordinate for both page buttons.
+*   **X-axis:** The `x` component of `offset` acts as an *additional offset* to their default horizontal positions. The page buttons are typically positioned symmetrically around the center of the screen (e.g., at `(-230, Y)` and `(230, Y)`). The `offset.x` value you provide will be **added** to these default X positions. A positive `offset.x` will shift both buttons further outwards, while a negative `offset.x` will move them closer to the center. There's an internal limit to prevent them from overlapping too much or going too far off-screen.
+
+Refer to the visual example below for a clearer understanding of how the default X positions are structured:
+
+![8OuMUc3Qf4](https://github.com/user-attachments/assets/7d347b12-52dc-46d9-a22a-8e9f75d082d9)
+
+Example:
+
+```csharp
+using ModdedModesAPI.ModesAPI;
+using UnityEngine;
+
+public class MyPageOffsetPlugin : BepInEx.BaseUnityPlugin
+{
+    private void Awake()
+    {
+        CustomModesHandler.OnMainMenuInitialize += OnMainMenuInitialized;
+    }
+
+    private void OnMainMenuInitialized()
+    {
+        // Get the ModeObject for the Main Screen (which supports pages)
+        var mainModeObject = ModeObject.CreateModeObjectOverExistingScreen(SelectionScreen.MainScreen);
+
+        // Move page buttons higher up (Y=50) and slightly closer to the center (shift X by 20).
+        mainModeObject.SetThePageButtonsAxis(new Vector2(20f, 50f));
+
+        // You can check it out in the screen now
+    }
+}
+```
