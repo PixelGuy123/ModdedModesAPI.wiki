@@ -12,4 +12,4 @@ Given that this API deals with Unity UI elements, precisely positioning your scr
 
 Both Baldi's Basics Plus (BB+) and Baldi's Basics Classic Remastered (BBCR) utilize the [UnityCipher](https://github.com/TakuKobayashi/UnityCipher#encryption) library to encrypt and decrypt certain `TextMeshProUGUI` subtitle keys within the game. The decryption password used by the game is `baldi`.
 
-While this API doesn't directly handle the encryption/decryption process, it provides an option when creating text-based UI elements (like button labels or text labels) to specify whether a given subtitle key should be treated as encrypted by the game's standard. If marked as encrypted, the game's internal systems will attempt to decrypt it using the `baldi` password before displaying the text.
+While this API doesn't directly handle the encryption/decryption process, it provides an option when creating text-based UI elements (like button labels or text labels) to specify whether a given subtitle key should be treated as encrypted by the game's standard. If marked as encrypted, the game will attempt to decrypt it before displaying the text.
