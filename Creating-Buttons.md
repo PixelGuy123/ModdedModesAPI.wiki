@@ -108,7 +108,7 @@ This method creates a button designed to start a game level. It encapsulates the
 *   **`sceneToStart`** (`SceneObject`): The `SceneObject` instance representing the game level that will be loaded when the button is pressed.
 *   **`createsASave`** (`bool`, default `false`): If `true`, the game will create a save file for this level instance (e.g., for modes like Hide-and-Seek).
 *   **`lives`** (`int`, default `2`): The number of lives the player starts with in the elevator. Note that the game counts lives starting from 0, so `2` means three lives (0, 1, 2).
-*   **`mode`** (`Mode`, default `Mode.Main`): The game mode that the level will run under (e.g., `Mode.Main`, `Mode.Challenge`, `Mode.Endless`).
+*   **`mode`** (`Mode`, default `Mode.Main`): The game mode that the level will run under (e.g., `Mode.Main`, `Mode.Free`).
 *   **`elevatorScreen`** (`ElevatorScreen`, default `null`): The `ElevatorScreen` prefab to use when loading the level. If `null`, the game will use its default elevator screen prefab.
 
 Example:
