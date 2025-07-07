@@ -16,7 +16,3 @@
 - [Button Positioning in Blank Screens](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#button-positioning-in-blank-screens)
 - [ButtonBuilder Methods](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#buttonbuilder-methods)
 - [ButtonExtensions Helper Class](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Creating-Buttons#buttonextensions-helper-class)
-
-# [ReflectionExtensions Helper Class](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Reflection-Extensions#reflectionextensions-helper-class)
-- [Introduction](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Reflection-Extensions#introduction-to-reflectionextensions-helper-class)
-- [Using ReflectionExtensions](https://github.com/PixelGuy123/ModdedModesAPI/wiki/Reflection-Extensions#using-reflectionextensions)
